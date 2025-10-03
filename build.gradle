@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'java-library'
+    id "net.serenity-bdd.serenity-gradle-plugin" version "3.9.0"
+}
+
+group = 'co.com.prueba'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '3.9.0'
+    cucumberVersion = '7.18.1'
+}
+
+dependencies {
+    // Serenity Core + Screenplay
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-rest-assured:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-rest:${serenityVersion}"
+
+    // Serenity + Cucumber (JUnit4)
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+
+
+    // JUnit 4
+    testImplementation "junit:junit:4.13.2"
+
+    // Selenium WebDriver
+    implementation "org.seleniumhq.selenium:selenium-java:4.21.0"
+
+    // AssertJ
+    testImplementation "org.assertj:assertj-core:3.26.0"
+
+    // Jackson (manejo JSON)
+    implementation "com.fasterxml.jackson.core:jackson-databind:2.17.0"
+}
+
+test {
+    ignoreFailures = true
+    useJUnit()  // Para que respete @RunWith(CucumberWithSerenity.class)
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+
+gradle.startParameter.continueOnFailure = true
